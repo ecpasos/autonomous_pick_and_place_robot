@@ -6,8 +6,9 @@ Tracks an AprilTag and transforms its position from camera to robot frame
 import sys
 import os
 
-# Add the 'classes' directory to the PYTHONPATH
-sys.path.append(os.path.join(os.path.dirname(__file__), './classes'))
+# Add the shared robot and vision modules to the PYTHONPATH
+sys.path.append(os.path.join(os.path.dirname(__file__), '../pick_and_place'))
+sys.path.append(os.path.join(os.path.dirname(__file__), '../pick_and_place/classes'))
 
 from Robot import Robot
 import time
@@ -42,7 +43,7 @@ def main():
         intrinsics = camera.get_intrinsics()
         
         # Load the saved calibration transform
-        camera_robot_transform = np.load('camera_robot_transform.npy')
+        camera_robot_transform = np.load(os.path.join(os.path.dirname(__file__), '../pick_and_place/camera_robot_transform.npy'))
         print("Loaded camera-robot transformation matrix:")
         print(camera_robot_transform)
         

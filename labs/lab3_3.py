@@ -1,14 +1,14 @@
 import sys
 import os
 
-sys.path.append(os.path.join(os.path.dirname(__file__), './classes'))
+sys.path.append(os.path.join(os.path.dirname(__file__), '../pick_and_place'))
+sys.path.append(os.path.join(os.path.dirname(__file__), '../pick_and_place/classes'))
 
 from Robot import Robot
 import time
 import numpy as np
 import matplotlib.pyplot  as plt
 import pickle
-from TrajPlanner import TrajPlanner
 
 # Robot Setup
 traj_time = 4
@@ -31,10 +31,9 @@ positions = [[25, -100, 150,-60],
             [250, -115, 75, -45],
             [25, -100, 150, -60]] 
 waypoints = []
+
 for position in positions:
     waypoints.append(np.rad2deg(robot.get_ik(position)))
-
-
 
 for waypoint in waypoints:          # Iterate through waypoints
     robot.write_joints(waypoint)    # Write joint values
@@ -45,3 +44,21 @@ for waypoint in waypoints:          # Iterate through waypoints
         t.append(time.time())
         a = np.radians(robot.get_joints_readings()[0])
         ee.append(robot.get_ee_pos(a))
+
+data_to_save = {
+    'joint_angles': np.array([joint]),
+    'ee_positions': np.array([ee]),
+    'timestamps': np.array([t])
+}
+
+# Save Data to pickle File
+def save_to_pickle(data, filename):
+    with open(filename, 'wb') as file:
+        pickle.dump(data, file)
+
+# Loading data from a pickle file
+def load_from_pickle(filename):
+    with open(filename, 'rb') as file:
+        return pickle.load(file)
+
+save_to_pickle(data_to_save, 'robot_data_1.pkl')

@@ -6,8 +6,9 @@ Tests the integration of RealSense camera with AprilTag detection and pose estim
 import sys
 import os
 
-# Add the 'classes' directory to the PYTHONPATH
-sys.path.append(os.path.join(os.path.dirname(__file__), './classes'))
+# Add the shared robot and vision modules to the PYTHONPATH
+sys.path.append(os.path.join(os.path.dirname(__file__), '../pick_and_place'))
+sys.path.append(os.path.join(os.path.dirname(__file__), '../pick_and_place/classes'))
 
 # Required imports
 import numpy as np

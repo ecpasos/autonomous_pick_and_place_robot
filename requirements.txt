@@ -1,0 +1,7 @@
+numpy
+opencv-python
+matplotlib
+pyapriltags
+pyrealsense2
+pyserial
+dynamixel-sdk

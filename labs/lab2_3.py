@@ -1,6 +1,7 @@
 import sys
 import os
-sys.path.append(os.path.join(os.path.dirname(__file__), './classes'))
+sys.path.append(os.path.join(os.path.dirname(__file__), '../pick_and_place'))
+sys.path.append(os.path.join(os.path.dirname(__file__), '../pick_and_place/classes'))
 from Robot import Robot
 
 import numpy  as np

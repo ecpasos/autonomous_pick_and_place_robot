@@ -12,7 +12,7 @@ import time
 
 import numpy as np
 import cv2
-import lab8_prelab as pre8
+from ball_detection import detect_colored_spheres
 from Realsense import Realsense
 
 ##################
@@ -24,7 +24,7 @@ robot = Robot()
 at = AprilTags()
 
 # Load Camera Calibration Transformation Coefficients
-camera_robot_transform = np.load('camera_robot_transform.npy')
+camera_robot_transform = np.load(os.path.join(os.path.dirname(__file__), 'camera_robot_transform.npy'))
 intrinsics = camera.get_intrinsics()
 
 # Set Trajectory Parameters
@@ -54,7 +54,7 @@ while True:
 
     # Get Camera Frame and Find Centroid of Detected Balls
     color_frame, _ = camera.get_frames()
-    final_image, radius_list, centroid_list, color_list = pre8.detect_colored_spheres(color_frame)
+    final_image, radius_list, centroid_list, color_list = detect_colored_spheres(color_frame)
     print(centroid_list, color_list)
     cv2.imshow("Image Window", final_image) # Shows image with highlighted balls and centroid
     cv2.waitKey(1)
