@@ -6,8 +6,9 @@ Implements camera-robot calibration using AprilTags and the Kabsch algorithm
 import sys
 import os
 
-# Add the 'classes' directory to the PYTHONPATH
-sys.path.append(os.path.join(os.path.dirname(__file__), './classes'))
+# Add the shared robot and vision modules to the PYTHONPATH
+sys.path.append(os.path.join(os.path.dirname(__file__), '../pick_and_place'))
+sys.path.append(os.path.join(os.path.dirname(__file__), '../pick_and_place/classes'))
 
 import numpy as np
 import cv2
@@ -114,7 +115,7 @@ def main():
         
         # 6. Save transformation matrix
         # YOUR CODE HERE
-        np.save('camera_robot_transform.npy',T)
+        np.save(os.path.join(os.path.dirname(__file__), '../pick_and_place/camera_robot_transform.npy'),T)
 
     finally:
         camera.stop()

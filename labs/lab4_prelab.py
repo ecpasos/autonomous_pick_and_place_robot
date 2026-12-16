@@ -1,3 +1,6 @@
+import sys
+import os
+sys.path.append(os.path.join(os.path.dirname(__file__), '../pick_and_place'))
 from TrajPlanner import TrajPlanner
 import numpy as np
 
